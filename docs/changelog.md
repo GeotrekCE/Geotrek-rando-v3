@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.29.0 (2026-12-01)
+
+**✨ Improvements**
+
+- Outdoor zones have been added to vigilance areas in Geotrek-admin API. This versions should be used with Geotrek-admin 2.128.0.
+
 ## 3.28.0 (2026-11-18)
 
 **💥 Breaking changes**
