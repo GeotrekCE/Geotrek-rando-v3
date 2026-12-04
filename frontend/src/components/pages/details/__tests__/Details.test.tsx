@@ -40,9 +40,10 @@ describe('Details', () => {
   const idToTest = 2;
   const titleToTest = 'Col de Font Froide';
 
-  const queryClient = new QueryClient();
+  afterEach(() => nock.cleanAll());
 
-  it('AAU, I can see details of the trek', async () => {
+  const renderDetails = (rawDetails = rawDetailsMock) => {
+    const queryClient = new QueryClient();
     nock(getGlobalConfig().apiUrl)
       .get(`/trek/${idToTest}/`)
       .query({
@@ -51,7 +52,7 @@ describe('Details', () => {
           'id,name,departure,arrival,cities,attachments,practice,public_transport,access,advised_parking,description_teaser,ambiance,themes,duration,length_2d,ascent,descent,difficulty,route,networks,description,geometry,parking_location,pdf,gpx,kml,departure_city,disabled_infrastructure,accessibilities,source,information_desks,labels,advice,gear,points_reference,children,web_links,elevation_area_url,altimetric_profile,reservation_id,accessibility_signage,accessibility_slope,accessibility_width,accessibility_covering,accessibility_exposure,accessibility_advice,attachments_accessibility,accessibility_level,ratings,ratings_description,view_points,impracticable,vigilance_areas',
         format: 'geojson',
       })
-      .reply(200, rawDetailsMock);
+      .reply(200, rawDetails);
 
     nock(getGlobalConfig().apiUrl)
       .get(`/trek_practice/${rawDetailsMock.properties.practice as number}/`)
@@ -111,11 +112,16 @@ describe('Details', () => {
     mockTrekRatingRoute();
     mockTrekRatingScaleRoute();
 
-    const component = render(
+    return render(
       <QueryClientProvider client={queryClient}>
         <DetailsUI slug={`${idToTest}-Col-de-Font-Froide`} language={'fr'} />
       </QueryClientProvider>,
     );
+  };
+
+  it('AAU, I can see details of the trek', async () => {
+    const component = renderDetails();
+
     await component.findAllByText(titleToTest);
     await component.findByText('La Motte-en-Champsaur');
     await component.findAllByText('Lagopède alpin');
@@ -128,5 +134,24 @@ describe('Details', () => {
     await component.findAllByText('Accessibilité');
     await component.findByText('Poussette');
     await component.findByText('Source');
+  });
+
+  it('shows advised parking when the trek has no other practical information', async () => {
+    const parking = 'Parking du départ';
+    const component = renderDetails({
+      ...rawDetailsMock,
+      properties: {
+        ...rawDetailsMock.properties,
+        advised_parking: parking,
+        access: '',
+        advice: '',
+        information_desks: [],
+        labels: [],
+        public_transport: '',
+      },
+    });
+
+    await component.findByRole('heading', { name: 'Accès routiers et parkings' });
+    expect(component.getByText(parking)).toBeInTheDocument();
   });
 });
