@@ -374,6 +374,7 @@ export const DetailsUIWithoutContext: React.FC<Props> = ({ slug, parentId, langu
                       (details.informationDesks.length > 0 ||
                         details.transport ||
                         details.access ||
+                        details.parking ||
                         details.labels.length > 0 ||
                         (details.advice !== null && details.advice.length > 0))
                     ) {
