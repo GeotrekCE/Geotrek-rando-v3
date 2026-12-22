@@ -59,7 +59,7 @@ interface RawOutdoorSiteDetailsProperties extends RawOutdoorSite {
   managers?: number[];
   parent?: string;
   ratings?: number[];
-  sector?: string;
+  practice_category?: string;
   source?: number[];
   structure?: number;
   type?: number;

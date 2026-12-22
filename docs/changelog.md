@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.30.0
+
+**💥 Breaking changes**
+
+- Outdoor sectors have been replaced by practice categories Geotrek-admin API. This version should be used with Geotrek-admin 2.129.0.
+
 ## 3.29.0 (2026-12-01)
 
 **✨ Improvements**

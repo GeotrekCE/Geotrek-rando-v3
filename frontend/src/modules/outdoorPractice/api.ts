@@ -4,7 +4,7 @@ import { APIQuery, APIResponseForList } from 'services/api/interface';
 import { RawOutdoorPractice } from './interface';
 
 const fieldsParams = {
-  fields: 'id,name,sector,pictogram',
+  fields: 'id,name,pictogram',
 };
 
 export const fetchOutdoorPractices = (
