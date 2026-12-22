@@ -105,14 +105,14 @@ const FilterField: React.FC<Props> = ({
       </button>
       <div
         className={cn(
-          'fixed left-0 right-0 bottom-0 top-headerAndFilterBar bg-greyDarkColored opacity-40 z-[101]',
+          'absolute left-0 right-0 top-full h-screen bg-greyDarkColored opacity-40 z-[101]',
           expanded ? 'block' : 'hidden',
         )}
         onClick={onClick}
       />
       <div
         className={cn(
-          'fixed left-0 right-0 top-headerAndFilterBar max-h-[calc(100vh-theme(spacing.headerAndFilterBar))] overflow-y-auto bg-white p-8 shadow-inner z-[101]',
+          'absolute left-0 right-0 top-full max-h-[calc(100vh-theme(spacing.headerAndFilterBar))] overflow-y-auto bg-white p-8 shadow-inner z-[101]',
           expanded ? 'block' : 'hidden',
         )}
       >

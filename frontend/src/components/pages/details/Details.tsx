@@ -776,7 +776,7 @@ export const DetailsHeaderMobile: React.FC<DetailsHeaderMobileProps> = ({ title:
         'text-P2 font-bold text-primary1',
         'shadow-md bg-white',
         '-top-4 right-0 left-0 z-headerDetails fixed',
-        displayState === 'DISPLAYED' && 'top-0 translate-y-mobileHeader',
+        displayState === 'DISPLAYED' ? 'top-0 translate-y-mobileHeader' : '-translate-y-full',
         'desktop:hidden',
         'transition-transform duration-500 will-change-transform',
       )}
