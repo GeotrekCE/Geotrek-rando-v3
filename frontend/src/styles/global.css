@@ -135,3 +135,35 @@ input[type='date']::-webkit-calendar-picker-indicator {
 .textShadowOnImage {
   text-shadow: 0 0 20px theme('colors.gradientOnImages');
 }
+
+/* Alert banner */
+/* The banner pushes the header down: the burger and the maps follow the page instead of the viewport */
+#alert_banner ~ #header button.fixed {
+  position: absolute;
+}
+
+@screen desktop {
+  #alert_banner ~ main #search_resultMap,
+  #alert_banner ~ main #details_mapContainer,
+  #alert_banner ~ main #outdoorCourseContent_map,
+  #alert_banner ~ main #outdoorSiteContent_map,
+  #alert_banner ~ main #touristicContent_map,
+  #alert_banner ~ main #touristicEvent_map {
+    position: sticky;
+    align-self: flex-start;
+    right: auto;
+    bottom: auto;
+  }
+
+  #alert_banner ~ main #search_resultMap {
+    height: calc(100vh - theme('spacing.headerAndFilterBar'));
+  }
+
+  #alert_banner ~ main #details_mapContainer,
+  #alert_banner ~ main #outdoorCourseContent_map,
+  #alert_banner ~ main #outdoorSiteContent_map,
+  #alert_banner ~ main #touristicContent_map,
+  #alert_banner ~ main #touristicEvent_map {
+    height: calc(100vh - theme('spacing.headerAndDetailsRecapBar'));
+  }
+}
