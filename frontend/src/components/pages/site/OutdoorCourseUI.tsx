@@ -411,7 +411,7 @@ export const OutdoorCourseUIWithoutContext: React.FC<Props> = ({ outdoorCourseUr
                             <HtmlParser
                               template={section.template}
                               id={outdoorCourseContent.id.toString()}
-                              type="trek"
+                              type="outdoorCourse"
                               cityCode={firstCityCode}
                             />
                           </DetailsSection>

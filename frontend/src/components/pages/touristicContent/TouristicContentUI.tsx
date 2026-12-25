@@ -354,7 +354,7 @@ export const TouristicContentUIWithoutContext: React.FC<TouristicContentUIProps>
                           <HtmlParser
                             template={section.template}
                             id={touristicContent.id.toString()}
-                            type="trek"
+                            type="touristicContent"
                             cityCode={firstCityCode}
                           />
                         </DetailsSection>

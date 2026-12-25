@@ -574,7 +574,7 @@ const OutdoorSiteUIWithoutContext: React.FC<Props> = ({ outdoorSiteUrl, language
                             <HtmlParser
                               template={section.template}
                               id={outdoorSiteContent.id.toString()}
-                              type="trek"
+                              type="outdoorSite"
                               cityCode={firstCityCode}
                             />
                           </DetailsSection>

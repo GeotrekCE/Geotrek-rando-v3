@@ -2,10 +2,17 @@ import { useExternalsScripts } from 'components/Layout/useExternalScripts';
 import parse, { attributesToProps, DOMNode, domToReact, Element } from 'html-react-parser';
 import { useIntl } from 'react-intl';
 
+type HtmlTemplateType =
+  | 'trek'
+  | 'touristicContent'
+  | 'touristicEvent'
+  | 'outdoorSite'
+  | 'outdoorCourse';
+
 interface HtmlParserProps {
   template?: string;
   id?: string;
-  type?: string;
+  type?: HtmlTemplateType;
   cityCode?: string;
 }
 
