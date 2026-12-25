@@ -427,15 +427,17 @@ const OutdoorSiteUIWithoutContext: React.FC<Props> = ({ outdoorSiteUrl, language
                               )}
                             </DetailsSection>
                           )}
-                          <DetailsSection
-                            htmlId="details_informationDesks"
-                            titleId="details.informationDesks"
-                            className={marginDetailsChild}
-                          >
-                            {outdoorSiteContent?.informationDesks?.map((informationDesk, i) => (
-                              <DetailsInformationDesk key={i} {...informationDesk} />
-                            ))}
-                          </DetailsSection>
+                          {Number(outdoorSiteContent?.informationDesks?.length) > 0 && (
+                            <DetailsSection
+                              htmlId="details_informationDesks"
+                              titleId="details.informationDesks"
+                              className={marginDetailsChild}
+                            >
+                              {outdoorSiteContent?.informationDesks?.map((informationDesk, i) => (
+                                <DetailsInformationDesk key={i} {...informationDesk} />
+                              ))}
+                            </DetailsSection>
+                          )}
                         </section>
                       );
                     }
