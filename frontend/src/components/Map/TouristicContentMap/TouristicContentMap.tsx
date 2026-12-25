@@ -89,7 +89,6 @@ export const TouristicContentMap: React.FC<PropsType> = props => {
       ref={setMapInstance}
       zoomControl={props.hasZoomControl}
       bounds={bounds}
-      attributionControl={false}
     >
       <BackButton icon={<ArrowLeft size={18} />} onClick={hideMap} />
       {props.hasZoomControl === true && <FullscreenControl />}
