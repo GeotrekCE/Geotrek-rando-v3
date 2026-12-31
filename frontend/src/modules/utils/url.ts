@@ -3,6 +3,15 @@ import { Redirect } from 'next';
 import { getHeaderConfig } from '../header/utills';
 import { getGlobalConfig } from './api.config';
 
+const decodePathname = (url: string): string => {
+  const pathname = url.split('?')[0];
+  try {
+    return decodeURIComponent(pathname);
+  } catch {
+    return pathname;
+  }
+};
+
 export const redirectIfWrongUrl = (
   id: string,
   title: string,
@@ -23,7 +32,7 @@ export const redirectIfWrongUrl = (
   const url = `${baseUrlTrimmed}${pathname}`;
 
   if (
-    context.resolvedUrl.split('?')[0] !== pathname.split('?')[0] &&
+    decodePathname(context.resolvedUrl) !== decodePathname(pathname) &&
     process.env.NODE_ENV === 'production'
   ) {
     return {
