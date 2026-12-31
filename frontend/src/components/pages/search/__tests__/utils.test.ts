@@ -237,4 +237,14 @@ describe('generateResultDetailsUrl', () => {
 
     expect(output).toBe(expected);
   });
+
+  it('should replace colons in titles with hyphens', () => {
+    const id = 42;
+    const title = 'Les balcons de la vallée du Thoré : Castans - Mazamet (étape 4)';
+    const output = generateResultDetailsUrl(id, title);
+    const expected =
+      '/trek/42-Les-balcons-de-la-vallee-du-Thore---Castans---Mazamet-(etape-4)';
+
+    expect(output).toBe(expected);
+  });
 });
